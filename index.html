@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local mesh · APWEM</title>
+<style>
+  body { margin: 8vh auto; padding: 0 1.25rem; max-width: 44rem; background: #12191c; color: #eff5f0; font: 1rem/1.6 system-ui }
+  h1 { letter-spacing: -.05em; font-size: clamp(2rem, 7vw, 3.6rem); margin-bottom: 0 }
+  p { color: #b8cbc7 }
+  button, input { font: inherit; padding: .55em .85em; border-radius: .4rem; border: 1px solid #4b6366 }
+  button { cursor: pointer; color: #102322; background: #87e3c0 }
+  button:disabled { opacity: .5; cursor: default }
+  form, nav { display: flex; flex-wrap: wrap; gap: .6rem }
+  input { flex: 1; min-width: 0; color: inherit; background: #182226 }
+  ol { list-style: none; padding: 1rem; background: #182226; border-radius: .5rem; height: 35vh; overflow: auto; overflow-wrap: anywhere }
+  output { color: #87e3c0 }
+</style>
+<main>
+  <h1>Local mesh</h1>
+  <p>Open this page in two tabs of the same browser profile. Join in each tab to chat over WebRTC. All tabs on this origin can join.</p>
+  <nav><button id="join">Join</button><button id="rotate" disabled>Renew keys</button><button id="leave" disabled>Leave</button></nav>
+  <p><output id="status">Disconnected</output></p>
+  <ol id="log" aria-label="Messages" aria-live="polite"></ol>
+  <form><input aria-label="Message" maxlength="1000" placeholder="Message connected tabs" required><button id="send" disabled>Send</button></form>
+  <p>Renewing keys reconnects your peers. Leaving closes every channel. Messages are kept only in this page.</p>
+</main>
+<script type="module" src="app.js"></script>
+</html>
